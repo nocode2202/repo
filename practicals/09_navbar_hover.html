@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Menu - Navbar Hover</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    nav { background: #111827; padding: 12px 16px; display: flex; gap: 16px; }
+    a { color: #e5e7eb; text-decoration: none; padding: 8px 12px; border-radius: 6px; }
+    a:hover { background: #374151; color: #fff; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Menu</a>
+    <a href="#">Gallery</a>
+    <a href="#">Reservations</a>
+  </nav>
+</body>
+</html>
+
+<!--
+Viva Questions & Answers (Navbar & Hover)
+1) How do hover states help?
+   They give feedback on interactivity; ensure good contrast and not color-only cues.
+2) :hover vs :focus vs :active?
+   Hover is pointer over; focus is keyboard focus; active is while pressing.
+3) Keyboard-accessible navigation?
+   Ensure links are focusable and have visible focus styles.
+4) Purpose of <nav>?
+   Identifies primary navigation for assistive tech.
+5) Current/active link styling?
+   Apply a class like .active and style it distinctly.
+6) Hover on touch devices?
+   Often ignored; provide focus/active styles and clear tap targets.
+7) Helpful ARIA for nav?
+   aria-current="page" on the active link, proper link names.
+8) What are skip links?
+   Hidden links to jump to main content for keyboard users.
+9) Responsive navbar without JS?
+   Use CSS techniques like checkbox hack; frameworks provide JS for toggling.
+10) z-index with dropdowns?
+   Ensure dropdowns have higher stacking context than headers/containers.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) Hover states benefits?
+   - Indicate interactivity
+   - Provide feedback
+   - Ensure contrast
+2) :hover vs :focus vs :active?
+   - hover: pointer over
+   - focus: keyboard focus
+   - active: during press
+3) Keyboard-accessible nav?
+   - Focusable links
+   - Visible focus outline
+   - Logical tab order
+4) Purpose of <nav>?
+   - Landmark for navigation
+   - Aids screen readers
+   - Groups site links
+5) Active link styling?
+   - .active class or aria-current
+   - Distinct color/underline
+   - Consistent across pages
+6) Hover on touch?
+   - Often ignored
+   - Provide focus/tap styles
+   - Large tap targets
+7) Helpful ARIA?
+   - aria-current="page"
+   - Aria labels for menus
+   - Proper roles if needed
+8) Skip links?
+   - Jump to main content
+   - Improves keyboard UX
+   - Visible on focus
+9) Responsive navbar w/o JS?
+   - CSS checkbox hack
+   - Progressive enhancement
+   - Or use framework support
+10) z-index with dropdowns?
+   - Place above content
+   - New stacking context
+   - Avoid overflow clipping
+-->

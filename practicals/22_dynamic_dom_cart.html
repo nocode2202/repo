@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    .product, .cart { border: 1px solid #e5e7eb; padding: 16px; border-radius: 10px; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    input[type='number'] { width: 70px; }
+  </style>
+</head>
+<body>
+  <section class="product">
+    <h2>Products</h2>
+    <div class="row"><span>Notebook</span><button data-name="Notebook" data-price="5">Add $5</button></div>
+    <div class="row"><span>Pen</span><button data-name="Pen" data-price="2">Add $2</button></div>
+  </section>
+  <section class="cart">
+    <h2>Cart</h2>
+    <div id="items"></div>
+    <div class="row"><strong>Total:</strong><strong id="total">$0</strong></div>
+  </section>
+  <script>
+    const itemsDiv = document.getElementById('items');
+    const totalEl = document.getElementById('total');
+    const cart = new Map();
+    function render() {
+      itemsDiv.innerHTML = '';
+      let total = 0;
+      cart.forEach((item) => {
+        const row = document.createElement('div'); row.className = 'row';
+        const name = document.createElement('span'); name.textContent = `${item.name} ($${item.price})`;
+        const qty = document.createElement('input'); qty.type = 'number'; qty.min = 1; qty.value = item.qty;
+        qty.addEventListener('input', () => { item.qty = Math.max(1, parseInt(qty.value)||1); render(); });
+        const remove = document.createElement('button'); remove.textContent = 'Remove';
+        remove.addEventListener('click', () => { cart.delete(item.name); render(); });
+        row.append(name, qty, remove);
+        itemsDiv.append(row);
+        total += item.price * item.qty;
+      });
+      totalEl.textContent = `$${total}`;
+    }
+    document.querySelectorAll('button[data-name]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name; const price = Number(btn.dataset.price);
+        if (!cart.has(name)) cart.set(name, { name, price, qty: 1 }); else cart.get(name).qty++;
+        render();
+      });
+    });
+  </script>
+</body>
+</html>
+
+<!--
+Viva Q&A (Dynamic Cart)
+1) Why Map for cart?
+   - Fast lookups by name/id
+   - Easy update of quantities
+   - Preserves insertion order
+2) Re-render strategy?
+   - Clear container
+   - Rebuild from state
+   - Recompute totals
+3) Input handling?
+   - Clamp minimum to 1
+   - Parse ints safely
+   - Debounce if heavy
+-->
+
+<!--
+Viva Q&A (Dynamic Cart - More)
+4) Currency formatting?
+   - Intl.NumberFormat
+   - Locale-aware symbols
+   - Consistent decimals
+5) Persisting cart?
+   - localStorage session save
+   - Server session for auth users
+   - Restore on load
+6) Quantities and rounding?
+   - Integers for count
+   - Prices in cents to avoid float
+   - Round totals safely
+7) Remove vs zero quantity?
+   - Zero -> remove for clarity
+   - Confirm destructive actions
+   - Support undo when possible
+8) Accessibility?
+   - Announce updates (aria-live)
+   - Labels for inputs/buttons
+   - Keyboard-accessible controls
+9) Performance?
+   - Batch DOM updates
+   - Diff items if large lists
+   - Avoid layout thrashing
+10) Security?
+   - Client cart is advisory
+   - Recalculate on server
+   - Don’t trust client prices
+-->
+
+

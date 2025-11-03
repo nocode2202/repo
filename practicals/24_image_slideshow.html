@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Slideshow</title>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #f9fafb;
+      }
+      .slider {
+        width: 680px;
+        max-width: 90vw;
+        position: relative;
+      }
+      img {
+        width: 100%;
+        height: 380px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        position: absolute;
+        inset: 0;
+        align-items: center;
+        padding: 0 8px;
+      }
+      button {
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slider">
+      <img
+        id="slide"
+        src="https://picsum.photos/id/1015/1200/700"
+        alt="slide"
+      />
+      <div class="controls">
+        <button id="prev">Prev</button>
+        <button id="next">Next</button>
+      </div>
+    </div>
+    <script>
+      const images = [
+        "https://picsum.photos/id/1015/1200/700",
+        "https://picsum.photos/id/1016/1200/700",
+        "https://picsum.photos/id/1018/1200/700",
+        "https://picsum.photos/id/1020/1200/700",
+      ];
+      let i = 0;
+      const img = document.getElementById("slide");
+      function show(idx) {
+        i = (idx + images.length) % images.length;
+        img.src = images[i];
+      }
+      document.getElementById("prev").onclick = () => show(i - 1);
+      document.getElementById("next").onclick = () => show(i + 1);
+      setInterval(() => show(i + 1), 4000);
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (Slideshow)
+1) Auto-advance logic?
+   - Track index
+   - Wrap with modulo
+   - setInterval for rotation
+2) Prev/Next handlers?
+   - Decrement/increment index
+   - Clamp or wrap around
+   - Update src efficiently
+3) Accessibility tips?
+   - Provide alt text
+   - Pause control for motion
+   - Respect reduced motion
+-->
+
+<!--
+Viva Q&A (Slideshow - More)
+4) Avoiding layout shifts?
+   - Fixed image dimensions
+   - Reserve space with CSS
+   - Preload next image
+5) Debouncing clicks?
+   - Disable while transitioning
+   - Debounce rapid clicks
+   - Avoid flicker
+6) Memory/perf concerns?
+   - Clear intervals on unload
+   - Reuse <img> element
+   - Small, optimized images
+7) Keyboard support?
+   - Left/Right to navigate
+   - Enter/Space for play/pause
+   - Focus management
+8) Touch gestures?
+   - Swipe to change slide
+   - Hit targets sized well
+   - Passive listeners
+9) Captions and labeling?
+   - Use <figure>/<figcaption>
+   - aria-live for changes (sparingly)
+   - Descriptive alt per image
+10) Crossfade vs instant swap?
+   - CSS transitions for smoothness
+   - Avoid heavy JS animations
+   - Respect reduced motion
+-->

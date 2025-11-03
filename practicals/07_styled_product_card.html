@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Styled Product Cards</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        margin: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid #e5e7eb;
+        padding: 16px;
+        border-radius: 10px;
+        background: #fff;
+      }
+      .card h3 {
+        color: #111827;
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+      .card p {
+        margin: 0 0 10px;
+        color: #374151;
+      }
+      .price {
+        color: #065f46;
+        font-weight: bold;
+        font-size: 16px;
+      }
+      .card img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Products</h1>
+    <div class="grid">
+      <div class="card">
+        <img src="https://picsum.photos/id/1060/400/300" alt="Product" />
+        <h3>Wireless Headphones</h3>
+        <p>Comfortable, noise-cancelling.</p>
+        <div class="price">$129</div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/id/1080/400/300" alt="Product" />
+        <h3>Smart Watch</h3>
+        <p>Track fitness and notifications.</p>
+        <div class="price">$199</div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<!--
+Viva Questions & Answers (Styled Cards)
+1) Margin vs padding?
+   Margin is outside the border (spacing around); padding is inside (spacing within).
+2) border-radius purpose?
+   Rounds corners for a softer visual look.
+3) Grid vs Flexbox for cards?
+   Grid for two‑dimensional layouts; Flexbox for one‑dimensional flows.
+4) Equal-height cards?
+   Use consistent content or CSS Grid/Flex with equal rows and align-stretch.
+5) Why object-fit for images?
+   Ensures uniform thumbnails without distortion.
+6) Accessible hover effects?
+   Preserve visible focus and sufficient contrast; avoid motion-only cues.
+7) Semantic structure of a card?
+   Image, heading, paragraph, and actions grouped meaningfully.
+8) Spacing scale?
+   Use consistent increments (e.g., 4/8px) for rhythm.
+9) Color contrast?
+   Meet WCAG 4.5:1 for normal text.
+10) Utilities vs custom CSS?
+   Utilities are fast and consistent; custom CSS for unique designs.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) Margin vs padding?
+   - Margin: outside border
+   - Padding: inside border
+   - Both affect spacing differently
+2) border-radius & box-shadow?
+   - radius rounds corners
+   - shadow adds depth
+   - Improves visual hierarchy
+3) Grid vs Flex for cards?
+   - Grid: rows + columns
+   - Flex: single axis
+   - Pick based on layout needs
+4) Equal-height cards?
+   - Align-stretch in flex/grid
+   - Consistent content structure
+   - Fixed min-height as fallback
+5) object-fit for images?
+   - Uniform thumbnails
+   - Avoids distortion
+   - Crop with cover
+6) Accessible hover?
+   - Keep strong focus styles
+   - Avoid motion-only cues
+   - Respect reduced motion
+7) Semantic card structure?
+   - Heading, image, text, actions
+   - Use lists for features
+   - Meaningful alt text
+8) Spacing scale?
+   - Use consistent steps
+   - Tokenize values
+   - Easier to maintain
+9) Color contrast?
+   - Meet WCAG ratios
+   - Test on backgrounds
+   - Don’t use color only
+10) Utilities vs custom CSS?
+   - Utilities: fast/consistent
+   - Custom: unique design
+   - Mix pragmatically
+-->

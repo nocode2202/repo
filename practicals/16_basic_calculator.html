@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    .calc { max-width: 420px; border: 1px solid #e5e7eb; padding: 16px; border-radius: 10px; }
+    input { width: 100%; padding: 10px; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    button { padding: 10px; }
+    .out { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Basic Calculator</h1>
+  <div class="calc">
+    <input id="a" type="number" placeholder="First number" />
+    <input id="b" type="number" placeholder="Second number" />
+    <div class="grid">
+      <button onclick="op('+')">+</button>
+      <button onclick="op('-')">-</button>
+      <button onclick="op('*')">×</button>
+      <button onclick="op('/')">÷</button>
+    </div>
+    <div id="result" class="out">Result: </div>
+  </div>
+  <script>
+    function op(symbol) {
+      const a = parseFloat(document.getElementById('a').value);
+      const b = parseFloat(document.getElementById('b').value);
+      if (Number.isNaN(a) || Number.isNaN(b)) { document.getElementById('result').textContent = 'Result: enter two numbers'; return; }
+      let r = 0;
+      switch(symbol) {
+        case '+': r = a + b; break;
+        case '-': r = a - b; break;
+        case '*': r = a * b; break;
+        case '/': r = b === 0 ? 'Infinity' : a / b; break;
+      }
+      document.getElementById('result').textContent = 'Result: ' + r;
+    }
+  </script>
+</body>
+</html>
+
+<!--
+Viva Q&A (Basic Calculator)
+1) Parsing numbers safely?
+   - Use parseFloat/Number
+   - Check for NaN
+   - Handle empty inputs
+2) Division edge cases?
+   - Divide by zero
+   - Show friendly message
+   - Avoid Infinity in UI
+3) Event handling pattern?
+   - One handler per op
+   - Switch by symbol
+   - Update result element
+-->
+
+

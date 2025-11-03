@@ -1,0 +1,100 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React Contact Form</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style> body { font-family: Arial, sans-serif; margin: 16px; } .err{ color:#b91c1c; font-size: 14px;} </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      function App(){
+        const [form, setForm] = React.useState({name:'', email:'', message:''});
+        const [err, setErr] = React.useState({});
+        const onChange = e => setForm({...form, [e.target.name]: e.target.value});
+        const submit = e => {
+          e.preventDefault();
+          const nextErr = {};
+          if(!form.name.trim()) nextErr.name = 'Name required';
+          if(!emailRe.test(form.email)) nextErr.email = 'Valid email required';
+          if(!form.message.trim()) nextErr.message = 'Message required';
+          setErr(nextErr);
+          if(Object.keys(nextErr).length===0) alert('Submitted!');
+        };
+        return (
+          <form onSubmit={submit} noValidate>
+            <h1>Contact Us</h1>
+            <div>
+              <label>Name</label><br />
+              <input name="name" value={form.name} onChange={onChange} />
+              {err.name && <div className="err">{err.name}</div>}
+            </div>
+            <div>
+              <label>Email</label><br />
+              <input name="email" value={form.email} onChange={onChange} />
+              {err.email && <div className="err">{err.email}</div>}
+            </div>
+            <div>
+              <label>Message</label><br />
+              <textarea name="message" value={form.message} onChange={onChange} />
+              {err.message && <div className="err">{err.message}</div>}
+            </div>
+            <button>Send</button>
+          </form>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (React Contact Form)
+1) Why controlled components?
+   - State reflects inputs
+   - Easy validation
+   - Predictable updates
+2) Validation strategy?
+   - Build error map
+   - Show near fields
+   - Block submit on errors
+3) Regex for email?
+   - Keep pattern simple
+   - Avoid blocking valid emails
+   - Server revalidates
+4) Error state handling?
+   - Separate err object
+   - Clear per-field when fixed
+   - Don’t over-render
+5) Accessibility?
+   - Associate labels/inputs
+   - aria-describedby for errors
+   - Role "alert" for summaries
+6) Submit handler?
+   - e.preventDefault()
+   - Validate, then proceed
+   - Show success feedback
+7) Performance tips?
+   - Minimal state slices
+   - Debounce heavy validators
+   - Avoid re-creating functions
+8) Reusability?
+   - Custom hooks for forms
+   - Reusable Input components
+   - Schema validation libs
+9) Security?
+   - Never trust client checks
+   - Escape server-side
+   - Rate limit abusive posts
+10) Testing?
+   - Field-level and submit tests
+   - Error messages visible
+   - Edge cases: empty/invalid
+-->
+
+

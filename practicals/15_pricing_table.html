@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Plans</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .plan { border: 2px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+    .plan h2 { margin: 0 0 8px; }
+    .price { font-size: 28px; font-weight: bold; margin: 8px 0 12px; }
+    .basic { border-color: #93c5fd; }
+    .pro { border-color: #a7f3d0; }
+    .enterprise { border-color: #fca5a5; }
+    ul { padding-left: 18px; }
+    button { margin-top: 10px; padding: 10px 14px; border: none; background: #111827; color: #fff; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Choose Your Plan</h1>
+  <div class="grid">
+    <div class="plan basic">
+      <h2>Basic</h2>
+      <div class="price">$9/mo</div>
+      <ul>
+        <li>Single user</li>
+        <li>Email support</li>
+        <li>5 projects</li>
+      </ul>
+      <button>Get Basic</button>
+    </div>
+    <div class="plan pro">
+      <h2>Pro</h2>
+      <div class="price">$29/mo</div>
+      <ul>
+        <li>Up to 5 users</li>
+        <li>Priority support</li>
+        <li>Unlimited projects</li>
+      </ul>
+      <button>Get Pro</button>
+    </div>
+    <div class="plan enterprise">
+      <h2>Enterprise</h2>
+      <div class="price">Custom</div>
+      <ul>
+        <li>Unlimited users</li>
+        <li>Dedicated support</li>
+        <li>Custom SLAs</li>
+      </ul>
+      <button>Contact Sales</button>
+    </div>
+  </div>
+</body>
+</html>
+
+<!--
+Viva Q&A (Pricing Table)
+1) Highlighting a plan?
+   - Use color/border emphasis
+   - Call-to-action clarity
+   - Don’t rely on color alone
+2) Responsive layout?
+   - Grid auto-fit columns
+   - Stack on small screens
+   - Maintain readable spacing
+3) Accessibility?
+   - Clear feature lists
+   - Button labels reflect plan
+   - Adequate contrast
+-->
+

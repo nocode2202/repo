@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Clock</title>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+      }
+      .clock {
+        font-size: 48px;
+        letter-spacing: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="clock" class="clock"></div>
+    <script>
+      const el = document.getElementById("clock");
+      function tick() {
+        const d = new Date();
+        el.textContent = d.toLocaleTimeString();
+      }
+      tick();
+      setInterval(tick, 1000);
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (Live Clock)
+1) setInterval vs setTimeout?
+   - setInterval repeats at a fixed delay
+   - setTimeout runs once
+   - Both return ids for clear*
+2) Time formatting?
+   - toLocaleTimeString() uses locale
+   - Options for 24h/AM-PM
+   - Avoid manual string building
+3) Performance considerations?
+   - 1s updates are light
+   - Clear interval on unload if needed
+   - Avoid reflow-heavy DOM ops
+-->
+
+<!--
+Viva Q&A (Live Clock - More)
+4) How to stop the clock?
+   - Save interval id
+   - Call clearInterval(id)
+   - Provide a Stop button
+5) Time zones handling?
+   - Use Intl.DateTimeFormat
+   - Pass timeZone option
+   - Avoid manual offsets
+6) 24h vs 12h toggle?
+   - toLocaleTimeString options
+   - hour12: true/false
+   - UI control to switch
+7) Synchronization drift?
+   - setInterval can drift
+   - Recompute next tick from Date
+   - Use setTimeout aligned to second
+8) Accessibility of live regions?
+   - aria-live="polite"
+   - Avoid constant announcements
+   - Provide opt-in updates
+9) Server vs client time?
+   - Client uses device clock
+   - For accuracy, fetch server time
+   - Adjust offset on client
+10) Testing time-based code?
+   - Mock timers (jest.useFakeTimers)
+   - Freeze time with libraries
+   - Test formatting separately
+-->

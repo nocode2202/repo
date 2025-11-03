@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Blog - Home</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0 16px;
+      }
+      header {
+        padding: 24px 0;
+      }
+      nav a {
+        margin-right: 12px;
+        color: #0b69ff;
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      img.profile {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      main {
+        max-width: 860px;
+        margin: 24px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Welcome to My Personal Blog</h1>
+      <p>Hello! I'm Alex. I write about web development and tech.</p>
+      <img
+        class="profile"
+        src="https://picsum.photos/id/1005/200/200"
+        alt="Profile image"
+      />
+      <nav>
+        <a href="#about">About Me</a>
+        <a href="#posts">Blog Posts</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section id="about">
+        <h2>About Me</h2>
+        <p>I love building things on the web and sharing what I learn.</p>
+      </section>
+      <section id="posts">
+        <h2>Recent Posts</h2>
+        <p>Stay tuned for articles on HTML, CSS, JavaScript, and more.</p>
+      </section>
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Reach me on <a href="mailto:alex@example.com">email</a>.</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<!--
+Viva Questions & Answers (Basic Web Page)
+1) What does <!DOCTYPE html> do?
+   It tells the browser this is an HTML5 document so it renders in standards mode.
+2) Difference between block and inline elements?
+   Block starts on a new line (e.g., <p>, <div>); inline flows within a line (e.g., <a>, <span>).
+3) Why is the alt attribute important on <img>?
+   It provides text for screen readers and shows if the image fails to load.
+4) What does the meta viewport tag do?
+   It controls page scaling on mobile so layouts size correctly on small screens.
+5) When to use <section> vs <div>?
+   Use <section> for a thematically grouped content block; use <div> as a generic wrapper.
+6) How do you make an internal page link?
+   Give a target element an id and link with <a href="#that-id">Go</a>.
+7) What are semantic elements?
+   Tags like <header>, <main>, <footer> that describe meaning and improve accessibility/SEO.
+8) How to open a link in a new tab safely?
+   Use target="_blank" with rel="noopener noreferrer".
+9) Difference between id and class?
+   id is unique per page; class can be reused on many elements.
+10) How to improve nav accessibility?
+   Use a <nav> element, meaningful link text, and visible focus styles.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) What does <!DOCTYPE html> do?
+   - Declares HTML5
+   - Enables standards mode
+   - Avoids quirks behavior
+2) Block vs inline elements?
+   - Block: new line; full width
+   - Inline: within line; fits content
+   - Examples: block <p>, inline <a>
+3) Why <img alt>?
+   - Accessibility text
+   - Fallback if image fails
+   - SEO/context
+4) Meta viewport?
+   - Mobile scaling
+   - Match device width
+   - Prevent tiny layouts
+5) <section> vs <div>?
+   - <section>: meaningful group
+   - <div>: generic wrapper
+   - Prefer semantic when possible
+6) Internal link?
+   - Give id to target
+   - <a href="#id"> jump </a>
+   - Optional smooth scroll
+7) Semantic elements?
+   - <header>, <main>, <footer>
+   - Better a11y/SEO
+   - Clear structure
+8) New tab safely?
+   - target="_blank"
+   - rel="noopener noreferrer"
+   - Prevent tab‑nabbing
+9) id vs class?
+   - id: unique
+   - class: reusable
+   - id good for anchors
+10) Nav accessibility?
+   - Use <nav>
+   - Visible focus styles
+   - Descriptive link text
+-->

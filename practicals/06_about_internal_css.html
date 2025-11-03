@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - Internal CSS</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        color: #1f2937;
+      }
+      header {
+        background: #f8fafc;
+        padding: 24px 16px;
+      }
+      main {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      h2 {
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        color: #0f172a;
+      }
+      .section {
+        margin-bottom: 20px;
+        padding: 16px;
+        border-radius: 8px;
+      }
+      .history {
+        background: #eef2ff;
+      }
+      .mission {
+        background: #ecfeff;
+      }
+      .values {
+        background: #f0fdf4;
+      }
+      p {
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><h1>About Us</h1></header>
+    <main>
+      <section class="section history">
+        <h2>Our History</h2>
+        <p>Founded in 2015, we help businesses build great web experiences.</p>
+      </section>
+      <section class="section mission">
+        <h2>Our Mission</h2>
+        <p>Empower creators with simple, delightful digital tools.</p>
+      </section>
+      <section class="section values">
+        <h2>Our Values</h2>
+        <p>Integrity, craftsmanship, and inclusivity guide our work.</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<!--
+Viva Questions & Answers (Internal CSS)
+1) Internal vs external vs inline CSS?
+   Internal: <style> in page; external: separate .css file; inline: style="" on element.
+2) CSS box model?
+   Content, padding, border, margin define element sizing and spacing.
+3) Specificity and cascade?
+   More specific selectors win; later rules override earlier ones if equal specificity.
+4) Prefer classes when?
+   When styling reusable patterns across elements.
+5) rem vs em?
+   rem relative to root font-size; em relative to the current element.
+6) Organizing CSS?
+   Use consistent naming, components, utilities, and comments sparingly.
+7) Resetting margins/paddings?
+   Normalize default styles to reduce cross-browser differences.
+8) Custom fonts impact?
+   Can affect layout (FOIT/FOUT); preload and use font-display.
+9) Color contrast?
+   Ensure WCAG-compliant contrast for readability.
+10) Avoid !important?
+   It makes overrides hard; fix specificity instead.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) Internal vs external vs inline CSS?
+   - Internal: <style> per page
+   - External: shared .css file
+   - Inline: style attribute
+2) CSS box model?
+   - Content, padding, border, margin
+   - Affects total size/spacing
+   - box-sizing can include border
+3) Specificity/cascade?
+   - More specific wins
+   - Later overrides earlier (equal spec)
+   - Avoid !important
+4) Prefer classes when?
+   - Reusable patterns
+   - Avoid over-targeting elements
+   - Clear naming
+5) rem vs em?
+   - rem relative to root
+   - em relative to parent
+   - rem for consistent scale
+6) Organizing CSS?
+   - Components/utilities
+   - Logical ordering
+   - Minimal comments
+7) Reset/normalize?
+   - Reduce default differences
+   - Predictable base styles
+   - Use modern normalize
+8) Custom fonts impact?
+   - FOUT/FOIT issues
+   - font-display: swap
+   - Preload critical fonts
+9) Color contrast?
+   - Follow WCAG ratios
+   - Test light/dark modes
+   - Don’t rely on color only
+10) Avoid !important?
+   - Hard to override
+   - Fix specificity instead
+   - Reserve for exceptions
+-->

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration - Validation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    form { max-width: 520px; border: 1px solid #e5e7eb; padding: 16px; border-radius: 10px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+    .error { color: #b91c1c; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Job Portal - Sign Up</h1>
+  <form id="regForm" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" required />
+      <div id="emailErr" class="error"></div>
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" type="text" required />
+      <div id="phoneErr" class="error"></div>
+    </div>
+    <button type="submit">Register</button>
+  </form>
+  <script>
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRe = /^\d{7,15}$/;
+    document.getElementById('regForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      let ok = true;
+      if (!emailRe.test(email)) { ok = false; document.getElementById('emailErr').textContent = 'Enter a valid email.'; } else { document.getElementById('emailErr').textContent = ''; }
+      if (!phoneRe.test(phone)) { ok = false; document.getElementById('phoneErr').textContent = 'Phone must be digits (7–15).'; } else { document.getElementById('phoneErr').textContent = ''; }
+      if (ok) alert('Registration successful!');
+    });
+  </script>
+</body>
+</html>
+
+<!--
+Viva Q&A (Form Validation)
+1) Regex validation basics?
+   - Test strings with patterns
+   - Keep patterns simple
+   - Show clear error messages
+2) Preventing submit?
+   - e.preventDefault() on submit
+   - Validate, then proceed
+   - Re-enable when fixed
+3) Client vs server validation?
+   - Client: instant feedback
+   - Server: authoritative, secure
+   - Use both together
+-->
+
+<!--
+Viva Q&A (Form Validation - More)
+4) Email validation pitfalls?
+   - Overly strict regex blocks valid emails
+   - Prefer simple pattern + server check
+   - Accept international addresses
+5) Phone number checks?
+   - Digits-only basic check
+   - Consider country formats
+   - Normalize before storing
+6) Error message UX?
+   - Specific and actionable
+   - Near the field
+   - Preserve user input
+7) Accessibility of errors?
+   - aria-describedby links
+   - role="alert" for summaries
+   - Color + text indicators
+8) When to validate?
+   - on blur for fields
+   - on submit for full form
+   - Debounce live validation
+9) Security concerns?
+   - Never trust client input
+   - Sanitize/escape server-side
+   - Rate limit abusive requests
+10) Internationalization?
+   - Localize error text
+   - Respect locale formats
+   - RTL layout support
+-->
+
+

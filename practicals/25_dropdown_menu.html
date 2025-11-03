@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dropdown Menu</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    .menu { display: flex; gap: 16px; }
+    .item { position: relative; }
+    .item > a { text-decoration: none; color: #111827; padding: 8px 10px; border-radius: 6px; }
+    .item > a:hover { background: #f3f4f6; }
+    .dropdown { display: none; position: absolute; top: 36px; left: 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; min-width: 160px; padding: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+    .dropdown a { display: block; padding: 8px; color: #111827; text-decoration: none; border-radius: 6px; }
+    .dropdown a:hover { background: #f3f4f6; }
+    .item:hover .dropdown, .item:focus-within .dropdown { display: block; }
+  </style>
+</head>
+<body>
+  <nav class="menu">
+    <div class="item"><a href="#">Home</a></div>
+    <div class="item">
+      <a href="#" aria-haspopup="true" aria-expanded="false">Women</a>
+      <div class="dropdown" role="menu">
+        <a href="#">Dresses</a>
+        <a href="#">Tops</a>
+        <a href="#">Shoes</a>
+      </div>
+    </div>
+    <div class="item"><a href="#">Sale</a></div>
+  </nav>
+  <script>
+    // Enhance keyboard toggle for accessibility
+    document.querySelectorAll('.item > a').forEach(a => {
+      a.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const menu = a.nextElementSibling;
+          if (menu) menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+<!--
+Viva Q&A (Dropdown Menu)
+1) Show/hide techniques?
+   - CSS :hover for simple menus
+   - JS for keyboard toggling
+   - Manage focus within menu
+2) Accessibility basics?
+   - aria-haspopup/expanded
+   - Escape closes menu
+   - Focus returns to trigger
+3) Positioning concerns?
+   - Absolute to parent
+   - z-index above content
+   - Avoid overflow clipping
+-->
+
+<!--
+Viva Q&A (Dropdown Menu - More)
+4) Hover intent problems?
+   - Touch devices have no hover
+   - Use click-to-toggle fallback
+   - Delay to avoid flicker
+5) Close on outside click?
+   - Listen on document
+   - Check target containment
+   - Remove listener on close
+6) Menu focus trapping?
+   - Cycle tab within menu
+   - Shift+Tab support
+   - Return focus on close
+7) Multi-level menus?
+   - Manage nested aria-expanded
+   - Arrow key navigation
+   - Avoid deep nesting for UX
+8) Animation considerations?
+   - Use transform/opacity
+   - Keep quick/snappy
+   - Respect reduced motion
+9) Keyboard shortcuts?
+   - Esc to close
+   - Arrow keys to move
+   - Enter to activate
+10) Screen reader labels?
+   - aria-label or SR-only text
+   - Announce state changes
+   - Clear, concise names
+-->
+
+

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap Portfolio Grid</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container py-4">
+      <h1 class="mb-4">My Work</h1>
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://picsum.photos/id/103/600/400" class="card-img-top" alt="project">
+            <div class="card-body">
+              <h5 class="card-title">Project One</h5>
+              <p class="card-text">Landing page redesign.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://picsum.photos/id/104/600/400" class="card-img-top" alt="project">
+            <div class="card-body">
+              <h5 class="card-title">Project Two</h5>
+              <p class="card-text">E-commerce UI.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://picsum.photos/id/105/600/400" class="card-img-top" alt="project">
+            <div class="card-body">
+              <h5 class="card-title">Project Three</h5>
+              <p class="card-text">Dashboard analytics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (Bootstrap Grid Portfolio)
+1) Grid vs cards usage?
+   - Grid arranges columns
+   - Cards package content
+   - Combine for responsive gallery
+2) Breakpoints in use?
+   - col-12, col-sm-6, col-lg-4
+   - Adapt count per viewport
+   - Mobile-first approach
+3) Image sizing in cards?
+   - .card-img-top fits width
+   - Avoid distortion
+   - Lazy-load for perf when needed
+-->
+
+<!--
+Viva Q&A (Bootstrap Grid Portfolio - More)
+4) Gutters and spacing?
+   - Row g-* controls column gaps
+   - Use utility classes for margins
+   - Avoid nested spacing conflicts
+5) Equal-height cards?
+   - .h-100 on cards in columns
+   - Flexbox alignment within
+   - Consistent footers/buttons
+6) Ordering content?
+   - order-* utilities per breakpoint
+   - Keep DOM logical for a11y
+   - Visual reorder only
+7) Custom breakpoints?
+   - Use existing (sm, md, lg, xl)
+   - Build custom via SASS if needed
+   - Test across devices
+8) Responsive images?
+   - .img-fluid to scale in cols
+   - Proper alt text
+   - Consider srcset for perf
+9) Performance tips?
+   - Avoid oversized images
+   - Defer non-critical assets
+   - Use CDN caching
+10) Accessibility?
+   - Semantic headings in cards
+   - Link text describes target
+   - Sufficient color contrast
+-->
+
+

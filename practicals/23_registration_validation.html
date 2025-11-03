@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conference Registration</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    form { max-width: 520px; border: 1px solid #e5e7eb; padding: 16px; border-radius: 10px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+    .error { color: #b91c1c; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Register</h1>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" required />
+      <div class="error" id="nameErr"></div>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" required />
+      <div class="error" id="emailErr"></div>
+    </div>
+    <div class="field">
+      <label for="session">Session</label>
+      <select id="session" required>
+        <option value="">Choose...</option>
+        <option>Web Performance</option>
+        <option>Security</option>
+      </select>
+      <div class="error" id="sessionErr"></div>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+  <script>
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const session = document.getElementById('session').value;
+      let ok = true;
+      document.getElementById('nameErr').textContent = name ? '' : 'Name is required.';
+      if (!name) ok = false;
+      document.getElementById('emailErr').textContent = emailRe.test(email) ? '' : 'Valid email required.';
+      if (!emailRe.test(email)) ok = false;
+      document.getElementById('sessionErr').textContent = session ? '' : 'Choose a session.';
+      if (!session) ok = false;
+      if (ok) alert('Registered!');
+    });
+  </script>
+</body>
+</html>
+
+<!--
+Viva Q&A (Registration Validation)
+1) Required fields?
+   - Name, email, session
+   - Block submit if missing
+   - Show inline errors
+2) Email validation?
+   - Basic regex pattern
+   - Avoid overly strict rules
+   - Server must revalidate
+3) UX best practices?
+   - Keep errors close to fields
+   - Preserve entered data
+   - Clear success feedback
+-->
+
+<!--
+Viva Q&A (Registration Validation - More)
+4) Select default handling?
+   - Provide placeholder option
+   - Require explicit choice
+   - Validate non-empty value
+5) CSRF protection?
+   - Use CSRF tokens
+   - Validate server-side
+   - Rotate/expire tokens
+6) Spam prevention?
+   - Honeypot fields
+   - Rate limiting
+   - CAPTCHA as last resort
+7) Input masking?
+   - Guide user format (e.g., phone)
+   - Don’t hide validation errors
+   - Store normalized data
+8) Constraint Validation API?
+   - checkValidity()/reportValidity()
+   - setCustomValidity for messages
+   - Pattern/min/max attributes
+9) Progressive enhancement?
+   - Work without JS
+   - Enhance with JS validation
+   - Server remains source of truth
+10) Localization/accessibility?
+   - Translate messages
+   - role="alert" regions
+   - Respect RTL layouts
+-->
+
+

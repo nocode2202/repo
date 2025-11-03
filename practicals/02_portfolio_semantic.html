@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Semantic HTML5</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        margin: 0;
+      }
+      header,
+      footer {
+        background: #101827;
+        color: #fff;
+        padding: 20px;
+      }
+      main {
+        padding: 20px;
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      section {
+        margin-bottom: 24px;
+      }
+      h2 {
+        margin-bottom: 8px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Alex Doe</h1>
+      <p>Front-end Developer</p>
+    </header>
+    <main>
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <article>
+          <h3>Web Developer at Example Co.</h3>
+          <p>2022–Present</p>
+          <p>Building accessible, responsive interfaces with modern tooling.</p>
+        </article>
+      </section>
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <ul>
+          <li>HTML5, CSS3, JavaScript</li>
+          <li>React, Node.js</li>
+          <li>Accessibility and Performance</li>
+        </ul>
+      </section>
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <article>
+          <h3>Portfolio Website</h3>
+          <p>A mobile-first portfolio showcasing selected work.</p>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; <span id="year"></span> Alex Doe</p>
+    </footer>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Questions & Answers (Semantic HTML5)
+1) What are semantic elements?
+   Elements that convey meaning (e.g., <header>, <main>, <section>, <article>, <footer>).
+2) Difference between <section> and <article>?
+   <article> is a self‑contained item; <section> groups related content by theme.
+3) Why do semantic tags help SEO?
+   They clarify structure and importance, aiding search engines to index content better.
+4) Why use aria-labelledby?
+   It associates a section with a heading for assistive technologies.
+5) Proper heading hierarchy?
+   Start with one <h1> per page, then nest <h2>, <h3> based on structure—not visual size.
+6) Where does <main> go?
+   Wraps the primary page content; there should be only one per page.
+7) Role of <header> and <footer> inside sections?
+   They provide section-specific intro or meta information.
+8) How do landmarks help screen readers?
+   Users can jump between landmarks like nav, main, and footer quickly.
+9) When to avoid extra wrappers?
+   If a semantic element fits, use it instead of generic <div>.
+10) Old browser support for semantics?
+   Use a modernizer/shiv only for very old browsers; most now support HTML5.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) What are semantic elements?
+   - Meaningful tags: <header>, <main>, <section>, <article>, <footer>
+   - Improve structure, a11y, SEO
+   - Easier navigation for assistive tech
+2) <section> vs <article>?
+   - article: self-contained, standalone
+   - section: thematic grouping
+   - article can live inside a section
+3) Why do semantics help SEO?
+   - Clear content hierarchy
+   - Better understanding of importance
+   - Richer indexing/snippets
+4) Why aria-labelledby?
+   - Binds region to its heading
+   - Improves screen reader labeling
+   - Aids quick navigation
+5) Heading hierarchy best practices?
+   - One <h1> per page
+   - Nest levels by structure
+   - Don’t choose by visual size
+6) Where does <main> go?
+   - One per page
+   - Wraps primary content
+   - Excludes headers/footers/nav
+7) <header>/<footer> inside sections?
+   - Section-specific intro/outro
+   - Meta info for that section
+   - Not only page-level
+8) Landmarks for screen readers?
+   - Quick jumps between regions
+   - Consistent navigation map
+   - Reduces tabbing effort
+9) Avoid extra wrappers when?
+   - A semantic tag fits
+   - Keep DOM lean
+   - Improves clarity
+10) Old browser support?
+   - Most support HTML5 now
+   - Legacy shims rarely needed
+   - Focus on progressive enhancement
+-->

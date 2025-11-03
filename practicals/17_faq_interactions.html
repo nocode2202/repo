@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ - Interactions</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    .q { padding: 12px; background: #f3f4f6; border-radius: 8px; margin-bottom: 8px; cursor: pointer; }
+    .q:hover { background: #e5e7eb; }
+    .a { display: none; padding: 12px; border-left: 3px solid #9ca3af; margin-bottom: 8px; }
+    .q.active + .a { display: block; }
+  </style>
+</head>
+<body>
+  <h1>FAQ</h1>
+  <div class="q" tabindex="0">What is your return policy?</div>
+  <div class="a">You can return items within 30 days of purchase.</div>
+
+  <div class="q" tabindex="0">Do you offer international shipping?</div>
+  <div class="a">Yes, we ship worldwide with additional fees.</div>
+
+  <script>
+    document.querySelectorAll('.q').forEach(q => {
+      q.addEventListener('click', () => q.classList.toggle('active'));
+      q.addEventListener('mouseover', () => q.style.outline = '2px solid #9ca3af');
+      q.addEventListener('mouseout', () => q.style.outline = 'none');
+      q.addEventListener('keypress', e => { if (e.key === 'Enter') q.classList.toggle('active'); });
+    });
+  </script>
+</body>
+</html>
+
+<!--
+Viva Q&A (FAQ Interactions)
+1) Toggle patterns?
+   - Add/remove class
+   - Next sibling show/hide
+   - ARIA-expanded updates
+2) Keyboard support?
+   - Enter/Space to toggle
+   - tabindex for focus
+   - Visible focus outline
+3) Hover feedback?
+   - Non-color cues (outline)
+   - Remove on mouseout
+   - Keep accessible contrast
+-->
+
+

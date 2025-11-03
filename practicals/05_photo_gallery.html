@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Photo Gallery</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      figure {
+        margin: 0;
+      }
+      img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      figcaption {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Travel Gallery</h1>
+    <div class="grid">
+      <figure>
+        <img src="https://picsum.photos/id/1018/600/400" alt="Mountain view" />
+        <figcaption>Alpine sunrise</figcaption>
+      </figure>
+      <figure>
+        <img src="https://picsum.photos/id/1025/600/400" alt="Beach" />
+        <figcaption>Tropical beach</figcaption>
+      </figure>
+      <figure>
+        <img src="https://picsum.photos/id/1043/600/400" alt="City" />
+        <figcaption>City skyline</figcaption>
+      </figure>
+      <figure>
+        <img src="https://picsum.photos/id/1056/600/400" alt="Forest" />
+        <figcaption>Misty forest</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>
+
+<!--
+Viva Questions & Answers (Photo Gallery)
+1) object-fit: cover usage?
+   It crops edges so the image fills its box without distortion.
+2) Responsive gallery best practices?
+   Use CSS Grid with auto-fill/minmax and fluid image sizes.
+3) Why <figure> and <figcaption>?
+   They semantically link an image with its caption.
+4) Image performance tips?
+   Compress, use modern formats, and set proper dimensions.
+5) What is lazy loading?
+   Delay loading off-screen images (loading="lazy") to save bandwidth.
+6) Alt text guidance?
+   Describe informative images; use empty alt for decorative ones.
+7) srcset and sizes?
+   Provide multiple resolutions so the browser picks the best fit.
+8) Masonry layout with CSS?
+   Use columns or grid with masonry in modern specs (limited support).
+9) High-DPI handling?
+   Supply 2x images via srcset for crisp visuals on retina displays.
+10) Keyboard navigation?
+   Make thumbnails focusable and support arrow/enter handlers with JS.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) object-fit: cover?
+   - Fills box without distortion
+   - Crops edges as needed
+   - Great for uniform thumbs
+2) Responsive gallery tips?
+   - Grid with auto-fill/minmax
+   - Fluid widths, fixed gaps
+   - Use aspect ratios
+3) Why <figure>/<figcaption>?
+   - Semantic image + caption
+   - Better a11y/structure
+   - Easier referencing
+4) Image performance?
+   - Compress/modern formats
+   - Proper dimensions
+   - Cache and CDN
+5) Lazy loading?
+   - loading="lazy"
+   - Defer off-screen images
+   - Improves performance
+6) Alt text guidance?
+   - Describe informative images
+   - Empty alt for decorative
+   - Be concise
+7) srcset/sizes?
+   - Multiple resolutions
+   - Browser picks best fit
+   - Saves bandwidth
+8) Masonry layout?
+   - CSS columns or JS libs
+   - Experimental grid masonry
+   - Watch support
+9) High-DPI (retina)?
+   - Provide 2x assets
+   - Vector/SVG where possible
+   - Use srcset density
+10) Keyboard navigation?
+   - Tabbable items
+   - Arrow/Enter handlers
+   - Visible focus
+-->

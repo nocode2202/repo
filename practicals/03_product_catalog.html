@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Catalog - Electronics</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #f3f4f6; }
+    caption { font-weight: bold; margin-bottom: 8px; }
+    ul { margin: 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <h1>Electronics Store</h1>
+  <table>
+    <caption>Smartphones and Laptops</caption>
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Specifications</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Phone X</td>
+        <td>$699</td>
+        <td>
+          <ul>
+            <li>128GB Storage</li>
+            <li>6.1" Display</li>
+            <li>Dual Camera</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td>Laptop Pro 14</td>
+        <td>$1499</td>
+        <td>
+          <ul>
+            <li>16GB RAM</li>
+            <li>512GB SSD</li>
+            <li>14" Retina Display</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
+
+<!--
+Viva Questions & Answers (Tables & Lists)
+1) When to use a table?
+   For tabular data with clear rows/columns—not for page layout.
+2) What do <thead>, <tbody>, and <caption> do?
+   thead groups headers, tbody groups body rows, caption labels the table.
+3) How to make tables accessible?
+   Use <th> for headers, scope attributes, and captions.
+4) What is scope in tables?
+   scope="col" or "row" tells screen readers if a header labels a column or row.
+5) How to make tables responsive?
+   Use overflow-x: auto or transform to cards on small screens.
+6) What is border-collapse?
+   Controls whether adjacent cell borders are separated or collapsed.
+7) How to sort a table with JS?
+   Read rows, sort by cell text/number, then re-append rows.
+8) When use lists inside cells?
+   When a cell contains multiple related items like features/specs.
+9) How do colspan/rowspan work?
+   They let a cell span multiple columns or rows to merge cells.
+10) How to associate headers programmatically?
+   Use headers/id attributes or ARIA to bind data cells to headers.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) When to use a table?
+   - For tabular data (rows/columns)
+   - Not for general layout
+   - Combine with captions/headers
+2) <thead>, <tbody>, <caption>?
+   - thead: header rows
+   - tbody: data rows
+   - caption: table title
+3) Accessible tables?
+   - Use <th>
+   - Add scope attributes
+   - Provide a caption/summary
+4) scope attribute?
+   - scope="col" or "row"
+   - Tells what cells a header labels
+   - Improves screen reader mapping
+5) Responsive tables?
+   - Horizontal scroll (overflow-x)
+   - Stack to cards on small screens
+   - Hide noncritical columns
+6) border-collapse?
+   - Collapses adjacent borders
+   - Cleaner look with thin borders
+   - Affects spacing/appearance
+7) Sorting with JS?
+   - Read rows to array
+   - Sort by cell value
+   - Re-append in order
+8) Lists inside cells?
+   - For multi-item specs
+   - Preserves semantics
+   - Improves readability
+9) colspan/rowspan?
+   - Merge cells across cols/rows
+   - Simplify repeated headers
+   - Use sparingly for clarity
+10) Associate headers programmatically?
+   - headers/id attributes
+   - ARIA techniques
+   - Helps complex tables
+-->

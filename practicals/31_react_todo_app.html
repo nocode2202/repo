@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React To-Do</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style> body { font-family: Arial, sans-serif; margin: 16px; } li { display:flex; gap: 8px; align-items:center; } </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      function App(){
+        const [tasks, setTasks] = React.useState([]);
+        const [text, setText] = React.useState('');
+        const [due, setDue] = React.useState('');
+        const add = ()=>{ if(!text.trim()) return; setTasks([...tasks, {id:Date.now(), text, due, done:false}]); setText(''); setDue(''); }
+        const toggle = id => setTasks(tasks.map(t=>t.id===id? {...t, done:!t.done}: t));
+        return (
+          <div>
+            <h1>To-Do</h1>
+            <input placeholder="Task" value={text} onChange={e=>setText(e.target.value)} />
+            <input type="date" value={due} onChange={e=>setDue(e.target.value)} />
+            <button onClick={add}>Add</button>
+            <ul>
+              {tasks.map(t=> (
+                <li key={t.id}>
+                  <input type="checkbox" checked={t.done} onChange={()=>toggle(t.id)} />
+                  <span style={{textDecoration:t.done?'line-through':'none'}}>{t.text}</span>
+                  {t.due && <small> (due {t.due})</small>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (React To‑Do)
+1) Why useState for tasks?
+   - Local component state
+   - Triggers re-render on update
+   - Simple for small apps
+2) Immutability importance?
+   - Avoids accidental mutation
+   - Enables predictable updates
+   - Helps with debugging
+3) Keys in lists?
+   - Stable identity for items
+   - Improves diffing
+   - Avoid index as key if reordering
+4) Controlled inputs?
+   - value bound to state
+   - onChange updates state
+   - Single source of truth
+5) Toggling done status?
+   - Map and flip boolean
+   - Don’t mutate directly
+   - Derive styles from state
+6) Lifting state?
+   - Share tasks across components
+   - Move state up to parent
+   - Pass props down
+7) Performance concerns?
+   - Keep state minimal
+   - Memoize heavy children if needed
+   - Event handlers OK inline here
+8) Accessibility?
+   - Label inputs/buttons
+   - Keyboard operable
+   - Announce changes if needed
+9) Persistence options?
+   - localStorage for demo
+   - Server API for real apps
+   - Sync on mount/unmount
+10) Testing?
+   - Add, toggle, remove flows
+   - Edge cases: empty input
+   - Snapshot list rendering
+-->
+
+

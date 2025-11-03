@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React Grocery List</title>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/@babel/standalone/babel.min.js"
+    ></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 16px;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+      }
+      .bought {
+        text-decoration: line-through;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      function App() {
+        const [items, setItems] = React.useState([]);
+        const [text, setText] = React.useState("");
+        const add = () => {
+          if (!text.trim()) return;
+          setItems([...items, { id: Date.now(), text, done: false }]);
+          setText("");
+        };
+        const toggle = (id) =>
+          setItems(
+            items.map((i) => (i.id === id ? { ...i, done: !i.done } : i))
+          );
+        return (
+          <div>
+            <h1>Grocery List</h1>
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Add item"
+            />
+            <button onClick={add}>Add</button>
+            <ul>
+              {items.map((i) => (
+                <li key={i.id}>
+                  <span className={i.done ? "bought" : ""}>{i.text}</span>
+                  <button onClick={() => toggle(i.id)}>
+                    {i.done ? "Undo" : "Purchased"}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      }
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (React Grocery List)
+1) State management?
+   - useState for items/text
+   - Immutable updates (spread)
+   - Keys for list rendering
+2) Toggle item done?
+   - Map and flip boolean
+   - Don’t mutate directly
+   - Derive class from state
+3) Performance tips?
+   - Minimal re-renders
+   - Event handlers inline OK here
+   - Consider memo for heavy lists
+-->
+
+<!--
+Viva Q&A (React Grocery List - More)
+4) Handling input?
+   - Controlled input bound to state
+   - Trim and validate
+   - Clear after add
+5) Item identity?
+   - Unique id via Date.now()
+   - Avoid collisions in real apps
+   - Server-generated ids preferred
+6) Conditional styles?
+   - Class based on done flag
+   - Keep logic in render
+   - Avoid inline style churn
+7) Splitting components?
+   - Item as child component
+   - Props for handlers
+   - Easier to test
+8) Persistence?
+   - localStorage save
+   - Hydrate on mount
+   - Sync to API for accounts
+9) Accessibility?
+   - Label input and buttons
+   - Keyboard accessible
+   - Announce changes
+10) Testing?
+   - Add/toggle/remove tests
+   - Empty input ignored
+   - Snapshot list
+-->

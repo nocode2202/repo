@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 16px;
+      }
+      .wrap {
+        max-width: 520px;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        margin-bottom: 8px;
+      }
+      .done {
+        text-decoration: line-through;
+        color: #6b7280;
+      }
+      button {
+        margin-left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Tasks</h1>
+      <input id="newTask" placeholder="Add a task" />
+      <button id="addBtn">Add</button>
+      <ul id="list"></ul>
+    </div>
+    <script>
+      const list = document.getElementById("list");
+      document.getElementById("addBtn").addEventListener("click", () => {
+        const text = document.getElementById("newTask").value.trim();
+        if (!text) return;
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        span.textContent = text;
+        const actions = document.createElement("div");
+        const done = document.createElement("button");
+        done.textContent = "Done";
+        const remove = document.createElement("button");
+        remove.textContent = "Remove";
+        done.addEventListener("click", () => span.classList.toggle("done"));
+        remove.addEventListener("click", () => li.remove());
+        actions.append(done, remove);
+        li.append(span, actions);
+        list.append(li);
+        document.getElementById("newTask").value = "";
+      });
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (To‑Do App)
+1) DOM manipulation steps?
+   - Create elements
+   - Add listeners
+   - Append to list/update state
+2) Mark complete pattern?
+   - Toggle class for styling
+   - Or track boolean state
+   - Keep UI and data in sync
+3) Deleting items safely?
+   - Remove node from DOM
+   - Confirm if destructive
+   - Consider undo patterns
+-->
+
+<!--
+Viva Q&A (To‑Do App - More)
+4) Prevent empty tasks?
+   - Trim input
+   - Disable Add if empty
+   - Show helper text
+5) Persistence options?
+   - localStorage for simple apps
+   - IndexedDB for larger data
+   - Sync to server for accounts
+6) Event delegation?
+   - Listen on list container
+   - Handle clicks via target
+   - Fewer listeners improves perf
+7) Accessibility basics?
+   - Label input field
+   - Keyboard-operable buttons
+   - Announce changes politely
+8) Sorting/filtering?
+   - Active vs completed
+   - By creation time
+   - Stable sort for UX
+9) State structure?
+   - Array of objects with ids
+   - Avoid mutating in place
+   - Re-render from source of truth
+10) Testing behavior?
+   - Add/complete/remove flows
+   - Edge cases (empty, repeat)
+   - Snapshot DOM if useful
+-->

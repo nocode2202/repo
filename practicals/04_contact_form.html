@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Web Design Agency</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; }
+    form { max-width: 560px; border: 1px solid #e5e7eb; padding: 16px; border-radius: 8px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input[type="text"], input[type="email"], textarea { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+    .row { display: flex; gap: 16px; }
+    .row .col { flex: 1; }
+    .inline { display: inline-flex; align-items: center; gap: 8px; margin-right: 16px; }
+    button { background: #1d4ed8; color: white; border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #1e40af; }
+  </style>
+</head>
+<body>
+  <h1>Contact Us</h1>
+  <form>
+    <div class="row">
+      <div class="field col">
+        <label for="name">Name</label>
+        <input id="name" type="text" required />
+      </div>
+      <div class="field col">
+        <label for="email">Email</label>
+        <input id="email" type="email" required />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Service Inquiry</label>
+      <label class="inline"><input type="radio" name="service" value="website" checked /> Website</label>
+      <label class="inline"><input type="radio" name="service" value="branding" /> Branding</label>
+      <label class="inline"><input type="radio" name="service" value="seo" /> SEO</label>
+    </div>
+
+    <div class="field">
+      <label>Preferred Contact Method</label>
+      <label class="inline"><input type="checkbox" name="pref" value="email" checked /> Email</label>
+      <label class="inline"><input type="checkbox" name="pref" value="phone" /> Phone</label>
+    </div>
+
+    <div class="field">
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" placeholder="Tell us about your project..."></textarea>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
+
+<!--
+Viva Questions & Answers (Forms)
+1) Radio vs checkbox?
+   Radio selects one option in a group; checkboxes allow multiple selections.
+2) How to associate labels correctly?
+   Use <label for="id"> with a matching input id or wrap the input inside the label.
+3) Purpose of required?
+   Prevents submission when empty, but still validate on server.
+4) Why is name important?
+   It becomes the key in the submitted form data.
+5) Native HTML validation examples?
+   type="email", pattern, minlength/maxlength, required.
+6) Prevent default submission?
+   In JS: event.preventDefault() in submit handler.
+7) Grouping related inputs accessibly?
+   Use <fieldset> with a <legend> to describe the group.
+8) Secure server processing?
+   Validate/sanitize input, use HTTPS, CSRF protection, and rate limiting.
+9) GET vs POST?
+   GET in URL for retrieval; POST in body for creating/sending data.
+10) Helpful error messages?
+   Be clear, specific, and place near the problematic field.
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) Radio vs checkbox?
+   - Radio: one choice in a group
+   - Checkbox: multiple choices
+   - Group radios by same name
+2) Associate label with input?
+   - label for="id" + input id
+   - Or wrap input in label
+   - Improves a11y/click area
+3) Purpose of required?
+   - Blocks empty submit
+   - Basic client-side check
+   - Still validate on server
+4) Role of name attribute?
+   - Key in form data
+   - Groups radio values
+   - Needed for server parsing
+5) Native HTML validation?
+   - type="email", pattern
+   - minlength/maxlength
+   - required, step, etc.
+6) Prevent default submission?
+   - event.preventDefault()
+   - Validate then submit
+   - Give user feedback
+7) Group related inputs accessibly?
+   - Use <fieldset>
+   - Add <legend>
+   - Clarifies context
+8) Secure processing on server?
+   - Validate/sanitize
+   - CSRF + HTTPS
+   - Rate limit/log
+9) GET vs POST?
+   - GET: read, URL params
+   - POST: send body data
+   - Use POST for sensitive data
+10) Helpful error messages?
+   - Clear and specific
+   - Near the field
+   - Preserve user input
+-->

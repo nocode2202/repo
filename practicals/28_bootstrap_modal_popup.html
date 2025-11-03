@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap Modal Popup</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="p-4">
+    <h1>Blog</h1>
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#subscribeModal">Subscribe</button>
+
+    <div class="modal fade" id="subscribeModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Subscribe to our newsletter</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label class="form-label">Email address</label>
+                <input type="email" class="form-control" required>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Auto-open once for demo
+      const myModal = new bootstrap.Modal('#subscribeModal');
+      setTimeout(()=> myModal.show(), 600);
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (Bootstrap Modal)
+1) How do modals work?
+   - Data attributes trigger JS
+   - Backdrop + focus trap
+   - ARIA roles applied by plugin
+2) Accessibility considerations?
+   - Provide meaningful title
+   - Ensure focus returns on close
+   - Keyboard ESC support
+3) Performance/usability?
+   - Avoid auto-open on slow devices
+   - Don’t block main content
+   - Validate inputs inside modal
+-->
+
+<!--
+Viva Q&A (Bootstrap Modal - More)
+4) Scroll handling?
+   - Body scroll locked by plugin
+   - Use .modal-dialog-scrollable for long content
+   - Avoid double scrollbars
+5) Static backdrop?
+   - data-bs-backdrop="static"
+   - Prevent close on outside click
+   - Use sparingly
+6) Sizing modals?
+   - .modal-sm/.modal-lg/.modal-xl
+   - Responsive width
+   - Keep content concise
+7) Events lifecycle?
+   - show.bs.modal/hidden.bs.modal
+   - Hook to load/cleanup
+   - Focus management
+8) Nested modals?
+   - Generally avoid
+   - Use steps within one modal
+   - Or navigate to separate page
+9) a11y attributes?
+   - aria-modal="true"
+   - aria-labelledby/aria-describedby
+   - Ensure unique ids
+10) Testing modals?
+   - Simulate user focus/esc
+   - Verify trap and return focus
+   - Check responsive behavior
+-->
+
+

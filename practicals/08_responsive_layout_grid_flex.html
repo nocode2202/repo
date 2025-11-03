@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Magazine Layout - Grid & Flex</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    header { background: #0f172a; color: white; padding: 16px; }
+    .container { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1100px; margin: 16px auto; padding: 0 16px; }
+    .articles { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+    .card img { width: 100%; height: 160px; object-fit: cover; }
+    .card .body { padding: 12px; }
+    @media (min-width: 700px) { .articles { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .articles { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+</head>
+<body>
+  <header><h1>Web Magazine</h1></header>
+  <main class="container">
+    <section class="articles">
+      <article class="card">
+        <img src="https://picsum.photos/id/1003/600/400" alt="article" />
+        <div class="body"><h3>Design Trends</h3><p>Modern UI ideas and patterns.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://picsum.photos/id/1020/600/400" alt="article" />
+        <div class="body"><h3>CSS Grid</h3><p>Powerful layouts made simple.</p></div>
+      </article>
+      <article class="card">
+        <img src="https://picsum.photos/id/1035/600/400" alt="article" />
+        <div class="body"><h3>Flexbox Tips</h3><p>Responsive alignment tricks.</p></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
+
+<!--
+Viva Questions & Answers (Grid & Flex)
+1) When to use Grid vs Flex?
+   Grid for rows+columns; Flex for a single row or column.
+2) How do media queries work?
+   They apply CSS based on viewport conditions (e.g., min-width).
+3) Implicit vs explicit grid?
+   Explicit is defined with template properties; implicit is auto-created by placement.
+4) auto-fit/minmax benefits?
+   Create responsive tracks that grow/shrink automatically.
+5) gap vs margins?
+   gap spaces items within grid/flex; margins are per-element spacing.
+6) Percentage pitfalls?
+   Can cause overflow if combined with padding/borders; use box-sizing.
+7) Align items/content?
+   Use align-items, justify-content, and place-items.
+8) Visual order without DOM change?
+   Use order in Flexbox/Grid; keep logical order for accessibility.
+9) Responsive images/cards?
+   Use max-width: 100% and fluid units.
+10) What is subgrid?
+   A feature allowing nested grids to align with parent tracks (limited support).
+-->
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) Grid vs Flex?
+   - Grid: 2D layouts
+   - Flex: 1D layouts
+   - Use both as needed
+2) Media queries?
+   - Apply CSS by viewport
+   - Common breakpoints by content
+   - Mobile-first approach
+3) Implicit vs explicit grid?
+   - Explicit: defined tracks
+   - Implicit: auto-created
+   - Control with auto-rows
+4) auto-fit + minmax?
+   - Responsive track count
+   - Min size + flexible max
+   - Fills available space
+5) gap vs margin?
+   - gap: internal spacing
+   - margin: per-item spacing
+   - gap avoids collapse issues
+6) Percentage pitfalls?
+   - Combine with box-sizing
+   - Watch padding/borders
+   - Test at breakpoints
+7) Alignment options?
+   - justify/align/place-* props
+   - Per-container vs per-item
+   - Use start/center/end
+8) Visual order changes?
+   - order property
+   - Keep logical DOM order
+   - For a11y/SEO
+9) Responsive media/cards?
+   - max-width: 100%
+   - Object-fit and aspect-ratio
+   - Lazy load when possible
+10) Subgrid?
+   - Child uses parent tracks
+   - Helpful for nested layouts
+   - Limited browser support
+-->

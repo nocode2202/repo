@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BMI Calculator</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 16px;
+      }
+      .card {
+        max-width: 420px;
+        border: 1px solid #e5e7eb;
+        padding: 16px;
+        border-radius: 10px;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      button {
+        padding: 10px 14px;
+      }
+      .out {
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>BMI Calculator</h1>
+    <div class="card">
+      <input id="height" type="number" placeholder="Height (cm)" />
+      <input id="weight" type="number" placeholder="Weight (kg)" />
+      <button id="calc">Calculate</button>
+      <div id="result" class="out">BMI:</div>
+    </div>
+    <script>
+      document.getElementById("calc").addEventListener("click", () => {
+        const h = parseFloat(document.getElementById("height").value) / 100;
+        const w = parseFloat(document.getElementById("weight").value);
+        if (!h || !w) {
+          document.getElementById("result").textContent =
+            "BMI: enter height and weight";
+          return;
+        }
+        const bmi = (w / (h * h)).toFixed(1);
+        let status = "Normal";
+        if (bmi < 18.5) status = "Underweight";
+        else if (bmi >= 25 && bmi < 30) status = "Overweight";
+        else if (bmi >= 30) status = "Obese";
+        document.getElementById(
+          "result"
+        ).textContent = `BMI: ${bmi} (${status})`;
+      });
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (Bullet Points Version)
+1) What is BMI and formula?
+   - Body Mass Index = weight / (height^2)
+   - Weight in kg, height in meters
+   - Rough indicator of body fatness
+2) Input validation here?
+   - Check both numbers present
+   - Guard against zero/NaN
+   - Provide clear messages
+3) Why toFixed(1)?
+   - Limits decimals to 1
+   - Easier to read
+   - Consistent output format
+4) Status ranges used?
+   - <18.5 underweight
+   - 18.5–24.9 normal; 25–29.9 overweight
+   - ≥30 obese (WHO ranges)
+5) Accessibility considerations?
+   - Label inputs clearly
+   - Keyboard-operable button
+   - Announce result textually
+6) Units handling?
+   - Height in cm, convert to m
+   - Weight in kg
+   - Show unit hints in placeholders
+7) Prevent invalid division?
+   - Guard height 0
+   - Fallback message
+   - Disable button if invalid
+8) Security concerns in JS?
+   - No eval or external input
+   - Sanitize if persisting
+   - Keep logic client-side only
+9) UX improvements?
+   - Calculate on Enter key
+   - Color code categories
+   - Persist last inputs
+10) Limitations of BMI?
+   - Doesn’t reflect muscle mass
+   - Use with other metrics
+   - Educate users accordingly
+-->

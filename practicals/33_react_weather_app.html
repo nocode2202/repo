@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React Weather App</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style> body { font-family: Arial, sans-serif; margin: 16px; } .card{border:1px solid #e5e7eb; padding:16px; border-radius:10px; max-width:420px;} </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      function App(){
+        const [city, setCity] = React.useState('London');
+        const [data, setData] = React.useState(null);
+        const [err, setErr] = React.useState('');
+        const fetchWeather = async () => {
+          try {
+            setErr(''); setData(null);
+            const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=51.5072&longitude=0.1276&current_weather=true`);
+            if(!res.ok) throw new Error('Network error');
+            const json = await res.json();
+            setData({ temp: json.current_weather.temperature, wind: json.current_weather.windspeed, city });
+          } catch (e){ setErr('Failed to fetch weather'); }
+        };
+        React.useEffect(()=>{ fetchWeather(); }, []);
+        return (
+          <div className="card">
+            <h1>Weather</h1>
+            <div>
+              <input value={city} onChange={e=>setCity(e.target.value)} />
+              <button onClick={fetchWeather}>Refresh</button>
+            </div>
+            {err && <p style={{color:'#b91c1c'}}>{err}</p>}
+            {data && (
+              <div>
+                <p>City: {data.city}</p>
+                <p>Temperature: {data.temp}°C</p>
+                <p>Wind: {data.wind} km/h</p>
+              </div>
+            )}
+          </div>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
+
+<!--
+Viva Q&A (React Weather App)
+1) Data fetching?
+   - fetch in async function
+   - Handle ok/error states
+   - Update state from JSON
+2) useEffect usage?
+   - Run fetch on mount
+   - Add deps for refetch
+   - Cleanup if needed
+3) API selection?
+   - Open-Meteo free/unauth
+   - Rate limits and fields
+   - Consider fallback
+4) Error handling?
+   - Catch network errors
+   - Show friendly message
+   - Provide retry button
+5) Loading state?
+   - Show spinner/skeleton
+   - Disable actions
+   - Avoid layout shift
+6) Location handling?
+   - Geolocation API optional
+   - Ask permission clearly
+   - Fallback to default city
+7) Units and formatting?
+   - Celsius/Fahrenheit toggle
+   - Wind units conversion
+   - Intl.NumberFormat
+8) Performance?
+   - Debounce refresh
+   - Cache last result
+   - Avoid unnecessary renders
+9) Accessibility?
+   - Semantic headings
+   - Announce errors politely
+   - Sufficient contrast
+10) Testing?
+   - Mock fetch
+   - Test loading/error/success
+   - Snapshot UI states
+-->
+
+
